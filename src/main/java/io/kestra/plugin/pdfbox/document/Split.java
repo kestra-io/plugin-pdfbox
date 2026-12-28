@@ -136,11 +136,9 @@ public class Split extends AbstractPdfboxTask implements RunnableTask<Split.Outp
                     "Splitting would write %d parts, more than `maxParts` (%d); use bigger chunks or raise the limit.".formatted(parts.size(), rMaxParts)
                 );
             }
+            var extractor = new PartExtractor(document);
             for (var part : parts) {
-                try (PDDocument output = new PDDocument()) {
-                    for (int page = part[0]; page <= part[1]; page++) {
-                        output.importPage(document.getPage(page - 1));
-                    }
+                try (var output = extractor.extract(part[0], part[1])) {
                     uris.add(save(runContext, output));
                 }
             }

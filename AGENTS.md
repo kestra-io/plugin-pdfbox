@@ -41,6 +41,7 @@ plugin-pdfbox/
 - Large outputs (pages, images, split files) go to internal storage and are returned as URIs.
 - Keep the documented bounds (`maxPages`, `maxPagePixels`, `maxImages`, `maxImagePixels`, `maxParts`, `maxFiles`, `maxResourceBytes`, the DPI cap) when adding tasks that can expand a hostile input.
 - Tasks that change an encrypted PDF call `requireOwnerPermission` (the copy keeps its encryption); tasks that write an unencrypted copy, like `Split`, call `removeProtection`. The user password alone is refused in both cases.
+- `document.Split` must not write anything from pages outside the part. PDFBox saves every object it can reach, so `PartExtractor` drops each entry that leads back to the source document. Add a case to `SplitTest.Reference` for any new leak path.
 - `document.FromHtml` must not fetch remote resources unless `allowRemoteResources` is set, and then only through Kestra's `HttpClient`; `file:` stays blocked.
 - Password properties use `@PluginProperty(secret = true)` and `@ToString.Exclude`.
 
